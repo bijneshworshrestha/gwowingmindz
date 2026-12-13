@@ -89,7 +89,7 @@
 
 .series-card{align-items:center}
 .bkstack{position:relative;width:228px;height:250px;flex-shrink:0}
-.bkstack img{position:absolute;width:150px;height:auto;border:3px solid #fff;border-radius:10px;box-shadow:0 12px 22px rgba(42,26,16,.22);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.bkstack img{position:absolute;width:150px;height:auto;border:0;border-radius:10px;box-shadow:0 12px 22px rgba(42,26,16,.22);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .bkstack .front{left:6px;bottom:0;z-index:2;transform:rotate(-4deg)}
 .bkstack .back{left:76px;bottom:20px;z-index:1;transform:rotate(5deg)}
 .series-card:hover .front,.series-card:focus-visible .front{transform:rotate(-6deg) translate(-6px,-4px)}
