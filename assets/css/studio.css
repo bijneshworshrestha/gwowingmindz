@@ -138,3 +138,11 @@
 .promo-dlg.is-fallback{position:fixed;inset:0;margin:auto;height:max-content;z-index:100}
 .promo-dlg.is-fallback::after{content:"";position:fixed;inset:0;background:rgba(42,26,16,.82);z-index:-1}
 .promo-lock{overflow:hidden}
+
+/* Grab a copy: below the video, centred; and in the Trekkers card */
+.promo-top{justify-content:flex-end}
+.promo-bottom{display:flex;justify-content:center;margin-top:14px}
+.watch-btn.grab-btn{background:#C2500A;margin-left:0;text-decoration:none;box-shadow:0 3px 0 #8f3a06}
+.watch-btn.grab-btn:hover{background:#a84408}
+.series-trek .watch-btn{display:flex;width:max-content}
+.series-trek .watch-btn+.watch-btn{margin-top:10px}
