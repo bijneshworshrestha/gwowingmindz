@@ -120,6 +120,21 @@
 .promo-dlg::backdrop{background:rgba(42,26,16,.82)}
 .promo-box{position:relative}
 .promo-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#FFF8EE;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-.promo-close{position:absolute;right:0;top:-52px;min-height:44px;padding:8px 18px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.promo-close{min-height:44px;padding:8px 18px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .promo-close:hover{background:#fff;color:#2A1A10}
 @media (max-width:600px){.series-trek .watch-btn{white-space:normal}}
+
+/* hide any hairline at page edges (print bleed residue) */
+.bv-face img{transform:scale(1.014)}
+.bv-single img{transform:scale(1.014)}
+.bv-single{overflow:hidden}
+/* promo dialog top bar */
+.promo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.promo-top .promo-close{position:static;margin:0}
+.promo-grab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;background:#C2500A;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #8f3a06}
+.promo-grab:hover{background:#a84408}
+.promo-grab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.promo-dlg.is-fallback{position:fixed;inset:0;margin:auto;height:max-content;z-index:100}
+.promo-dlg.is-fallback::after{content:"";position:fixed;inset:0;background:rgba(42,26,16,.82);z-index:-1}
+.promo-lock{overflow:hidden}

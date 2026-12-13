@@ -14,19 +14,27 @@
   tl.add(function(){ items.forEach(function(el,i){ gsap.to(el,{rotation:(i%2?1:-1)*1.6,duration:2.4+(i%5)*.18,ease:'sine.inOut',yoyo:true,repeat:-1}); }); });
 })();
 
-/* Promo video: opens on the first visit of a session, and from the Trekkers card button */
+/* Video popup: shows when Home is landed on or reloaded, and from the Trekkers card button */
 (function(){
-  var dlg=document.getElementById('promo-dlg'); if(!dlg||!dlg.showModal) return;
-  var vid=dlg.querySelector('video'), opener=null;
-  function open(from){ opener=from||null; if(!dlg.open) dlg.showModal(); }
-  function close(){ if(dlg.open) dlg.close(); }
-  dlg.addEventListener('close',function(){ vid.pause(); if(opener&&opener.focus) opener.focus(); });
+  var dlg=document.getElementById('promo-dlg'); if(!dlg) return;
+  var vid=dlg.querySelector('video'), opener=null, fallback=!dlg.showModal;
+  function open(from){
+    opener=from||null; if(dlg.open) return;
+    if(fallback){ dlg.setAttribute('open',''); dlg.classList.add('is-fallback'); document.documentElement.classList.add('promo-lock'); }
+    else dlg.showModal();
+  }
+  function close(){
+    if(fallback){ dlg.removeAttribute('open'); dlg.classList.remove('is-fallback'); document.documentElement.classList.remove('promo-lock'); onClosed(); }
+    else if(dlg.open) dlg.close();
+  }
+  function onClosed(){ vid.pause(); if(opener&&opener.focus) opener.focus(); }
+  dlg.addEventListener('close',onClosed);
   dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dlg.classList.contains('is-fallback')) close(); });
   [].forEach.call(document.querySelectorAll('[data-promo-open]'),function(b){ b.addEventListener('click',function(){open(b)}); });
   [].forEach.call(document.querySelectorAll('[data-promo-close]'),function(b){ b.addEventListener('click',close); });
-  var seen=false; try{ seen=sessionStorage.getItem('gm-promo-seen')==='1'; }catch(e){}
-  if(!seen && !location.hash){
-    try{ sessionStorage.setItem('gm-promo-seen','1'); }catch(e){}
-    setTimeout(function(){ open(null); },600);
-  }
+  var navType='navigate'; try{ var n=performance.getEntriesByType('navigation')[0]; if(n) navType=n.type; }catch(e){}
+  var internal=false; try{ internal=!!document.referrer && new URL(document.referrer).origin===location.origin; }catch(e){}
+  var show = navType==='reload' || (navType==='navigate' && !internal);
+  if(show && !location.hash) setTimeout(function(){ open(null); },600);
 })();
