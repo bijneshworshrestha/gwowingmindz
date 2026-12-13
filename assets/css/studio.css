@@ -126,8 +126,6 @@
 
 /* hide any hairline at page edges (print bleed residue) */
 .bv-face img{transform:scale(1.014)}
-.bv-single img{transform:scale(1.014)}
-.bv-single{overflow:hidden}
 /* promo dialog top bar */
 .promo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .promo-top .promo-close{position:static;margin:0}
@@ -146,3 +144,13 @@
 .watch-btn.grab-btn:hover{background:#a84408}
 .series-trek .watch-btn{display:flex;width:max-content}
 .series-trek .watch-btn+.watch-btn{margin-top:10px}
+
+/* phone page turn */
+.bv-single{display:grid;overflow:visible;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.bv-single>img{grid-area:1/1;width:100%;height:auto;transition:none;opacity:1;-webkit-user-drag:none}
+.bv-single>img.bv-s-under{pointer-events:none;border-radius:6px 12px 12px 6px;box-shadow:0 14px 30px rgba(42,26,16,.22)}
+.bv-single>img[data-single-img]{position:relative;z-index:2;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.bv-s-shade{grid-area:1/1;z-index:1;pointer-events:none;border-radius:6px 12px 12px 6px;background:linear-gradient(90deg,rgba(20,12,6,.55),rgba(20,12,6,.0) 70%);opacity:0}
+.bv-single.is-turning::after{opacity:0}
+.bv-single::after{z-index:3}
+@media (min-width:720px){.bv-single{display:none!important}}
