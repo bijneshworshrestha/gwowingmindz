@@ -13,3 +13,20 @@
   tl.to(items,{y:-14,duration:.26,ease:'power2.out',yoyo:true,repeat:1,stagger:.09},'+=.35');   /* one friendly hop, in turn, same for all */
   tl.add(function(){ items.forEach(function(el,i){ gsap.to(el,{rotation:(i%2?1:-1)*1.6,duration:2.4+(i%5)*.18,ease:'sine.inOut',yoyo:true,repeat:-1}); }); });
 })();
+
+/* Promo video: opens on the first visit of a session, and from the Trekkers card button */
+(function(){
+  var dlg=document.getElementById('promo-dlg'); if(!dlg||!dlg.showModal) return;
+  var vid=dlg.querySelector('video'), opener=null;
+  function open(from){ opener=from||null; if(!dlg.open) dlg.showModal(); }
+  function close(){ if(dlg.open) dlg.close(); }
+  dlg.addEventListener('close',function(){ vid.pause(); if(opener&&opener.focus) opener.focus(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  [].forEach.call(document.querySelectorAll('[data-promo-open]'),function(b){ b.addEventListener('click',function(){open(b)}); });
+  [].forEach.call(document.querySelectorAll('[data-promo-close]'),function(b){ b.addEventListener('click',close); });
+  var seen=false; try{ seen=sessionStorage.getItem('gm-promo-seen')==='1'; }catch(e){}
+  if(!seen && !location.hash){
+    try{ sessionStorage.setItem('gm-promo-seen','1'); }catch(e){}
+    setTimeout(function(){ open(null); },600);
+  }
+})();

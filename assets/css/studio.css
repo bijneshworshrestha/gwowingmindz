@@ -106,3 +106,20 @@
 .bv-panel[hidden]{display:none}
 .cover-isbn{display:block;margin-top:6px;font-size:.9rem;opacity:.85}
 .bk-isbn{display:block;margin-top:4px;font-size:.85rem;color:var(--ink-soft,#66513F)}
+
+/* Home promo: button in Trekkers card + dialog */
+.series-trek{position:relative}
+.series-trek .series-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.series-trek:hover .front,.series-trek:focus-within .front{transform:rotate(-6deg) translate(-6px,-4px)}
+.series-trek:hover .back,.series-trek:focus-within .back{transform:rotate(7deg) translate(10px,-4px)}
+.series-trek:hover{transform:translateY(-4px)}
+.watch-btn{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;min-height:44px;border:0;border-radius:999px;background:#1F4A3A;color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.watch-btn:hover{background:#173A2D}
+.watch-btn:focus-visible,.promo-close:focus-visible{outline:3px solid #C2500A;outline-offset:3px}
+.promo-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:min(960px,92vw);overflow:visible}
+.promo-dlg::backdrop{background:rgba(42,26,16,.82)}
+.promo-box{position:relative}
+.promo-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#FFF8EE;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.promo-close{position:absolute;right:0;top:-52px;min-height:44px;padding:8px 18px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.promo-close:hover{background:#fff;color:#2A1A10}
+@media (max-width:600px){.series-trek .watch-btn{white-space:normal}}
